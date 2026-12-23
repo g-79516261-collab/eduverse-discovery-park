@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ms">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062e2c"><title>Discovery Park · EDUVERSE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#041d20;color:#f3fff6;font:16px system-ui,sans-serif}main{height:100dvh;display:grid;grid-template-rows:auto 1fr auto}header,footer{display:flex;align-items:center;gap:16px;padding:12px 3vw}header{border-bottom:1px solid #ffffff1c}header b{letter-spacing:.15em;font-size:14px}a,button{color:inherit;text-decoration:none;font:inherit;font-weight:600}a{margin-right:auto}button{cursor:pointer;border:1px solid #ffffff45;border-radius:32px;padding:9px 16px;background:#0b393c}button:hover{filter:brightness(1.2)}#stage{grid-row:2;min-height:0;display:grid;place-items:center;position:relative;overflow:hidden;background:#031719;container-type:size}canvas{width:min(100cqw,177.7778cqh);height:min(100cqh,56.25cqw);display:block;outline:none;touch-action:none}#cover{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;padding:6vw;background:linear-gradient(90deg,#022729fa,#042927bd 43%,#002c2708),linear-gradient(0deg,#06232366,transparent),url(park.png) center/cover}#cover[hidden], [hidden]{display:none!important}h1{font-size:clamp(44px,min(10vw,15cqh),120px);line-height:.93;letter-spacing:-.065em;margin:.24em 0;color:#fff}h1 span{color:#c9fa75}#cover b{font-size:12px;letter-spacing:.2em;color:#c9fa75}p{max-width:430px;line-height:1.5;margin:0 0 20px}#play{background:#c9fa75;color:#103433;padding:14px 30px;font-size:18px;border:0}progress{width:min(75vw,390px);accent-color:#c9fa75}footer{justify-content:center;color:#d3e7e1;font-size:13px;flex-wrap:wrap}kbd{border:1px solid #648384;padding:2px 6px;border-radius:5px;color:white}#exit{display:none;position:absolute;right:8px;top:8px;padding:5px 10px}#stage:fullscreen #exit{display:block}#rotate{display:none} @media(orientation:portrait){#rotate{display:block;font-size:14px}footer{display:none}header b{display:none}}@media(max-height:520px){header,footer{display:none}#cover{padding:3vw}p{margin-bottom:10px}#play{padding:9px 22px}#exit{display:block}}
+</style>
+<main><header><a href="https://eduverse-sekolah.web.app/" id="back">‹ &nbsp; EDUVERSE</a><b>DISCOVERY PARK</b><button id="full">Skrin penuh ⛶</button></header>
+<section id="stage"><canvas tabindex="0" id="game" width="1280" height="720" aria-label="Discovery Park"></canvas>
+<div id="cover"><b>EDUVERSE &nbsp; / &nbsp; DUNIA 3D</b><h1>Discovery<br><span>Park</span></h1>
+<p id="status" role="status">Terokai taman dan cari Cikgu Najib untuk bermula. Main solo tanpa markah ranking sekolah.</p>
+<p id="rotate">Pusing telefon ke sisi untuk paparan lebih luas.</p>
+<button id="play">Mula bermain &nbsp; ▶</button><progress id="load" hidden max="100" value="0"></progress></div>
+<button id="exit" aria-label="Keluar skrin penuh atau kembali">↙</button></section>
+<footer><span><kbd>W A S D</kbd> Bergerak</span><span><kbd>Shift</kbd> Lari</span><span><kbd>Space</kbd> Lompat</span><span><kbd>E</kbd> Interaksi</span><span>Klik kanan dan seret untuk putar kamera</span></footer></main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('game'),stage=$('stage');
+canvas.oncontextmenu=e=>e.preventDefault();
+$('full').onclick=async()=>{try{await stage.requestFullscreen();canvas.focus()}catch{$('full').textContent='Tidak disokong'}};
+$('exit').onclick=()=>document.fullscreenElement?document.exitFullscreen():location.assign('https://eduverse-sekolah.web.app/');
+function fail(e){console.error(e);$('status').textContent='Game tidak dapat dimuat. Semak sambungan dan sokongan WebGL 2 dalam pelayar.';$('load').hidden=true;$('play').hidden=false;$('play').textContent='Cuba lagi';$('play').onclick=()=>location.reload()}
+$('play').onclick=()=>{
+ $('play').hidden=true;$('load').hidden=false;$('status').textContent='Memuatkan dunia 3D…';
+ if(!document.createElement('canvas').getContext('webgl2'))return fail('WebGL 2 tidak tersedia');
+ const loader=document.createElement('script');loader.src='Build/discovery-park.loader.js';loader.onerror=()=>fail('Loader');
+ loader.onload=async()=>{try{await createUnityInstance(canvas,{"dataUrl": "Build/discovery-park.data.unityweb", "frameworkUrl": "Build/discovery-park.framework.js.unityweb", "codeUrl": "Build/discovery-park.wasm.unityweb", "streamingAssetsUrl": "StreamingAssets", "companyName": "EDUVERSE", "productName": "Discovery Park", "productVersion": "R16.1", "devicePixelRatio": 1},p=>{let n=Math.floor(100*p);$('load').value=n;$('status').textContent=n<90?'Memuatkan taman… '+n+'%':'Menyediakan dunia 3D…'});$('cover').hidden=true;canvas.focus()}catch(e){fail(e)}};document.head.appendChild(loader)
+};
+</script></html>
+
